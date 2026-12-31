@@ -1,0 +1,2984 @@
+<!doctype html>
+<html lang="en" data-theme="christmas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONEPIECEHOME — Official Minecraft Network</title>
+  <meta name="description" content="Official Minecraft network website for ONEPIECEHOME — Java & Bedrock server access with IST unlock countdown, Christmas-to-New Year 2027 automatic theme switch with fireworks, team roster, store preview, and Discord community." />
+  <meta property="og:title" content="ONEPIECEHOME — Official Minecraft Network" />
+  <meta property="og:description" content="Join ONEPIECEHOME on Java & Bedrock. Explore seasonal events, countdown to New Year 2027 fireworks, meet the team, and join our Discord community." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#06080f" />
+
+  <!-- Custom Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f6d365'/%3E%3Cstop offset='100%25' stop-color='%23c8922a'/%3E%3C/linearGradient%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230d1528'/%3E%3Cstop offset='100%25' stop-color='%2305070d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23bg)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M32 13L49 23v18L32 51 15 41V23L32 13z' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 13v18m0 0l17-8M32 31L15 23' fill='none' stroke='%23f6d365' stroke-opacity='0.55' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M25 36l3-9 4 5 4-5 3 9H25z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Pre-paint Theme Selection (Prevents Flash of Wrong Theme) -->
+  <script>
+    (function () {
+      var NEW_YEAR_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+      document.documentElement.setAttribute(
+        'data-theme',
+        Date.now() >= NEW_YEAR_MS ? 'newyear' : 'christmas'
+      );
+    })();
+  </script>
+
+  <!-- Typography: Outfit (Display) + DM Sans (Body) + JetBrains Mono (Timers & IPs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & AUTOMATIC SEASONAL THEMING
+       Christmas (before 2027-01-01 00:00 IST) -> New Year 2027 (at/after midnight)
+       ========================================================================= */
+    :root {
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container-max: 1180px;
+      --header-h: 68px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Shared Neutral Ink Scale */
+      --text-primary: #f4f6fb;
+      --text-secondary: #aeb8cc;
+      --text-muted: #76839c;
+
+      /* Shared Gold Signature */
+      --gold: #ecc25a;
+      --gold-bright: #f8dfa0;
+      --gold-deep: #b88725;
+      --discord-blurple: #5865f2;
+      --discord-hover: #4752c4;
+    }
+
+    /* Christmas Theme (Active Before Midnight IST, Jan 1, 2027) */
+    html[data-theme="christmas"] {
+      --bg-base: #06090e;
+      --bg-elevated: #0b111a;
+      --bg-midnight: #09121b;
+      --bg-tint: #130b14;
+
+      --surface-glass: rgba(12, 18, 28, 0.68);
+      --surface-glass-strong: rgba(10, 15, 24, 0.88);
+      --surface-recessed: rgba(4, 7, 12, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(236, 194, 90, 0.28);
+
+      --accent-primary: #ecc25a;
+      --accent-primary-ink: #0a0906;
+      --accent-secondary: #2ea877;
+      --accent-tertiary: #d94848;
+      --accent-glow: rgba(236, 194, 90, 0.28);
+      --ambient-a: rgba(25, 110, 79, 0.24);
+      --ambient-b: rgba(185, 48, 56, 0.18);
+      --ambient-c: rgba(236, 194, 90, 0.11);
+      --hero-title-grad: linear-gradient(180deg, #fffdf7 0%, #f5e2ae 55%, #d6a43e 100%);
+      --mountain-far: #0a1520;
+      --mountain-mid: #081018;
+      --mountain-near: #060a10;
+      --beacon-color: #f4c65d;
+      --theme-transition-flash: rgba(217, 72, 72, 0.04);
+    }
+
+    /* New Year 2027 Theme (Active At/After Jan 1, 2027 12:00 AM IST) */
+    html[data-theme="newyear"] {
+      --bg-base: #05070e;
+      --bg-elevated: #0a1020;
+      --bg-midnight: #0c1229;
+      --bg-tint: #150e28;
+
+      --surface-glass: rgba(12, 17, 36, 0.68);
+      --surface-glass-strong: rgba(8, 12, 26, 0.90);
+      --surface-recessed: rgba(4, 6, 16, 0.76);
+      --border-subtle: rgba(180, 200, 255, 0.10);
+      --border-strong: rgba(242, 201, 92, 0.36);
+
+      --accent-primary: #f2c95c;
+      --accent-primary-ink: #08090e;
+      --accent-secondary: #3c9bff;
+      --accent-tertiary: #8f63ff;
+      --accent-glow: rgba(242, 201, 92, 0.34);
+      --ambient-a: rgba(56, 140, 255, 0.24);
+      --ambient-b: rgba(139, 92, 246, 0.22);
+      --ambient-c: rgba(242, 201, 92, 0.18);
+      --hero-title-grad: linear-gradient(180deg, #ffffff 0%, #fae39f 45%, #79b8ff 100%);
+      --mountain-far: #0c132d;
+      --mountain-mid: #080d20;
+      --mountain-near: #050710;
+      --beacon-color: #6ab5ff;
+      --theme-transition-flash: rgba(242, 201, 92, 0.05);
+    }
+
+    /* =========================================================================
+       RESET & BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% 0%, var(--ambient-a), transparent 65%),
+        radial-gradient(ellipse 75% 55% at 88% 8%, var(--ambient-b), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 50% 48%, var(--ambient-c), transparent 70%),
+        linear-gradient(180deg, var(--bg-midnight) 0%, var(--bg-base) 42%, var(--bg-tint) 78%, var(--bg-base) 100%);
+      background-attachment: scroll;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: clip;
+      transition: background 1.1s var(--ease-out), color 0.6s var(--ease-out);
+    }
+
+    /* Full-Viewport Particle / Snow / Fireworks Sky Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle Atmospheric Film Grid */
+    .bg-grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 0%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 0%, transparent 78%);
+    }
+
+    /* Midnight Flash Layer */
+    .midnight-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 240, 190, 0.45), rgba(60, 155, 255, 0.18), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.8s var(--ease-out);
+    }
+    .midnight-flash.active {
+      opacity: 1;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 1.75rem, var(--container-max));
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================================
+       NAVIGATION (Strict 3-Zone Contract)
+       Zone 1: Wordmark · Zone 2: 4 Single-line Links · Zone 3: 1 Primary Action
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), backdrop-filter 0.3s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background-color: var(--surface-glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .brand-link:hover .brand-mark {
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0.35rem 0;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 40px;
+      padding: 0 1.15rem;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+
+    .header-action:hover {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: transparent;
+      box-shadow: 0 8px 24px -8px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: var(--header-h) 0 auto 0;
+      z-index: 39;
+      padding: 1.25rem 1.25rem 1.75rem;
+      background: var(--surface-glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s var(--ease-out), opacity 0.22s var(--ease-out);
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 0.75rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .mobile-menu a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .mobile-menu .mobile-cta {
+      margin-top: 0.65rem;
+      justify-content: center;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .header-action {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* =========================================================================
+       SHARED BUTTONS
+       ========================================================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0 1.7rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--accent-primary) 55%, var(--gold-deep) 100%);
+      color: #0b0906;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 14px 36px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.25s var(--ease-out), filter 0.2s var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0 1.55rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================================================
+       HERO SECTION — CINEMATIC FULL-SCREEN STAGE
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: calc(var(--header-h) + 3.5rem) 0 4.5rem;
+      overflow: hidden;
+    }
+
+    /* Dramatic Volumetric Horizon Glow & Moon Halo */
+    .hero-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-orb {
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      width: min(760px, 92vw);
+      height: min(460px, 58vw);
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, var(--ambient-c) 0%, var(--ambient-a) 38%, transparent 72%);
+      filter: blur(42px);
+      transition: background 1.1s var(--ease-out);
+    }
+
+    .hero-beams {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      width: 140vw;
+      height: 85vh;
+      transform: translateX(-50%);
+      background: conic-gradient(
+        from 180deg at 50% 0%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.025) 14deg,
+        transparent 28deg,
+        rgba(236, 194, 90, 0.04) 44deg,
+        transparent 58deg,
+        rgba(255, 255, 255, 0.02) 74deg,
+        transparent 90deg
+      );
+      opacity: 0.8;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+    }
+
+    /* Bespoke Layered Minecraft-Inspired Voxel Citadel Landscape */
+    .hero-landscape {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: clamp(220px, 34vh, 380px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-landscape svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-landscape .layer-far {
+      fill: var(--mountain-far);
+      transition: fill 1.1s var(--ease-out);
+    }
+
+    .hero-landscape .layer-mid {
+      fill: var(--mountain-mid);
+      transition: fill 1.1s var(--ease-out);
+    }
+
+    .hero-landscape .layer-near {
+      fill: var(--mountain-near);
+      transition: fill 1.1s var(--ease-out);
+    }
+
+    .hero-landscape .beacon-light {
+      fill: var(--beacon-color);
+      transition: fill 1.1s var(--ease-out);
+    }
+
+    .hero-landscape-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 140px;
+      background: linear-gradient(180deg, transparent 0%, var(--bg-base) 96%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 840px;
+      margin-inline: auto;
+      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    /* New Year 2027 Celebratory Banner (Hidden before midnight IST unless previewed) */
+    .newyear-hero-banner {
+      display: none;
+      margin: 0 auto 1.35rem;
+      padding: 0.45rem 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #f8dfa0 0%, #79b8ff 50%, #c4a3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fadeUpIn 0.7s var(--ease-out) both;
+    }
+
+    html[data-theme="newyear"] .newyear-hero-banner {
+      display: block;
+    }
+
+    .hero-crest {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 12px 32px var(--accent-glow));
+      animation: heroFloat 6s ease-in-out infinite, fadeUpIn 0.65s var(--ease-out) both;
+    }
+
+    .hero-kicker {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      animation: fadeUpIn 0.7s var(--ease-out) 0.06s both;
+    }
+
+    .hero-kicker .sep {
+      margin-inline: 0.55rem;
+      color: var(--accent-primary);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7.6vw, 5.75rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      background: var(--hero-title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.3rem;
+      text-wrap: balance;
+      animation: fadeUpIn 0.75s var(--ease-out) 0.12s both;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin: 0 auto 2.35rem;
+      text-wrap: balance;
+      animation: fadeUpIn 0.75s var(--ease-out) 0.18s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      animation: fadeUpIn 0.75s var(--ease-out) 0.24s both;
+    }
+
+    /* Quiet Bottom Anchor Strip inside Hero (No Fake Metrics) */
+    .hero-meta-strip {
+      position: relative;
+      z-index: 3;
+      margin-top: clamp(1.5rem, 4vh, 2.75rem);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem 1.75rem;
+      padding: 0.85rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      animation: fadeUpIn 0.8s var(--ease-out) 0.32s both;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .hero-meta-item strong {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .hero-meta-divider {
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero-meta-divider {
+        display: none;
+      }
+      .hero-meta-strip {
+        padding: 0.85rem 0.5rem;
+        gap: 0.5rem 1.25rem;
+      }
+    }
+
+    /* =========================================================================
+       SECTION RHYTHM & HEADINGS
+       ========================================================================= */
+    .section {
+      position: relative;
+      padding: clamp(4.75rem, 8.5vw, 7.5rem) 0;
+    }
+
+    .section-hairline {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 660px;
+      margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+    }
+
+    .section-header.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--accent-primary);
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.03em;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Single-elevation glass card base */
+    .glass-card {
+      position: relative;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.72);
+      transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), background-color 0.5s var(--ease-out);
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    /* =========================================================================
+       SERVER SECTION — JAVA & BEDROCK + IST UNLOCK COUNTDOWN
+       ========================================================================= */
+    .ip-countdown-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      background: linear-gradient(125deg, var(--surface-glass) 0%, rgba(236, 194, 90, 0.06) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .ip-countdown-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .ip-countdown-copy p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cd-unit {
+      min-width: 70px;
+      padding: 0.65rem 0.5rem;
+      text-align: center;
+      background: var(--surface-recessed);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cd-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-primary);
+    }
+
+    .cd-label {
+      display: block;
+      margin-top: 0.28rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .cd-colon {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      margin-top: -0.9rem;
+    }
+
+    .unlocked-confirmation {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      color: #6ee7b7;
+    }
+
+    .ip-countdown-panel.unlocked .countdown-grid {
+      display: none;
+    }
+
+    .ip-countdown-panel.unlocked .unlocked-confirmation {
+      display: inline-flex;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .server-grid {
+        grid-template-columns: 1fr;
+      }
+      .ip-countdown-panel {
+        padding: 1.35rem;
+      }
+      .countdown-grid {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.45rem;
+      }
+      .cd-unit {
+        flex: 1;
+        min-width: 0;
+      }
+      .cd-colon {
+        display: none;
+      }
+    }
+
+    .server-card {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .server-card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .platform-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .platform-emblem.java svg {
+      color: var(--accent-primary);
+    }
+
+    .platform-emblem.bedrock svg {
+      color: var(--accent-secondary);
+    }
+
+    .server-card-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .server-card-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .address-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: auto;
+    }
+
+    .address-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 0.9rem 1rem 0.9rem 1.15rem;
+      background: var(--surface-recessed);
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .address-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .address-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.18rem;
+    }
+
+    .address-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .address-value.locked-text {
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 40px;
+      padding: 0 0.95rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+
+    .copy-btn:hover:not(:disabled) {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.46;
+      cursor: not-allowed;
+    }
+
+    .copy-btn.copied {
+      background: #1d9a6c;
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .copy-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .server-note {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .server-card {
+        padding: 1.35rem;
+      }
+      .address-field {
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+      .copy-btn {
+        width: 100%;
+        height: 44px;
+      }
+    }
+
+    /* =========================================================================
+       EVENTS SECTION — CHRISTMAS & NEW YEAR 2027
+       ========================================================================= */
+    .events-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .event-card {
+      padding: 2.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      min-height: 360px;
+    }
+
+    .event-card.christmas-card {
+      background:
+        radial-gradient(ellipse 90% 70% at 90% 0%, rgba(217, 72, 72, 0.16), transparent 62%),
+        radial-gradient(ellipse 80% 60% at 10% 100%, rgba(46, 168, 119, 0.18), transparent 65%),
+        var(--surface-glass);
+    }
+
+    .event-card.newyear-card {
+      background:
+        radial-gradient(ellipse 90% 75% at 88% 0%, rgba(143, 99, 255, 0.22), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 12% 100%, rgba(60, 155, 255, 0.18), transparent 62%),
+        radial-gradient(ellipse 65% 50% at 50% 40%, rgba(242, 201, 92, 0.11), transparent 70%),
+        var(--surface-glass);
+      border-color: var(--border-strong);
+    }
+
+    .event-meta {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .event-meta .state-label {
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .event-card-body h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin: 0.65rem 0 0.7rem;
+      text-wrap: balance;
+    }
+
+    .event-card-body p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      max-width: 52ch;
+    }
+
+    .event-art-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* New Year Countdown inside Event Card */
+    .ny-countdown-wrap {
+      padding: 1.25rem;
+      background: var(--surface-recessed);
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ny-countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+      text-align: center;
+    }
+
+    .ny-cell-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 3.1vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #fffdf4 0%, #f2c95c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .ny-cell-label {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .ny-celebration-panel {
+      display: none;
+      text-align: center;
+      padding: 1.1rem 0.5rem;
+    }
+
+    .ny-celebration-panel h4 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #fae39f 0%, #ffffff 35%, #79b8ff 72%, #c4a3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.35rem;
+    }
+
+    .ny-celebration-panel p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-inline: auto;
+    }
+
+    html[data-theme="newyear"] .ny-countdown-row {
+      display: none;
+    }
+
+    html[data-theme="newyear"] .ny-celebration-panel {
+      display: block;
+    }
+
+    .event-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .ghost-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 40px;
+      padding: 0 1rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.18s var(--ease-out);
+    }
+
+    .ghost-control:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    #launch-fireworks-btn {
+      display: none;
+    }
+
+    html[data-theme="newyear"] #launch-fireworks-btn {
+      display: inline-flex;
+    }
+
+    /* =========================================================================
+       TEAM SECTION — OFFICIAL ROSTER (2 Leadership + 4 Core Team)
+       ========================================================================= */
+    .team-lead-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-core-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+      .team-core-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .team-lead-grid,
+      .team-core-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-lead-card {
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .team-lead-card.owner-card {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(236, 194, 90, 0.16), transparent 62%),
+        var(--surface-glass);
+    }
+
+    .team-lead-card.founder-card {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(46, 168, 119, 0.16), transparent 62%),
+        var(--surface-glass);
+    }
+
+    .team-core-card {
+      padding: 1.85rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.1rem;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .team-lead-card .avatar-frame {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+    }
+
+    .avatar-frame.role-owner {
+      border-color: rgba(236, 194, 90, 0.45);
+      box-shadow: 0 12px 28px -14px rgba(236, 194, 90, 0.55);
+      color: #f8dfa0;
+    }
+
+    .avatar-frame.role-founder {
+      border-color: rgba(52, 211, 153, 0.42);
+      box-shadow: 0 12px 28px -14px rgba(46, 168, 119, 0.5);
+      color: #6ee7b7;
+    }
+
+    .avatar-frame.role-dev {
+      border-color: rgba(96, 165, 250, 0.4);
+      box-shadow: 0 12px 28px -14px rgba(59, 130, 246, 0.48);
+      color: #93c5fd;
+    }
+
+    .avatar-frame.role-op {
+      border-color: rgba(167, 139, 250, 0.42);
+      box-shadow: 0 12px 28px -14px rgba(139, 92, 246, 0.5);
+      color: #c4b5fd;
+    }
+
+    .avatar-frame svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .team-lead-card .avatar-frame svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .member-role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .role-text-owner { color: #f5ce6d; }
+    .role-text-founder { color: #6ee7b7; }
+    .role-text-dev { color: #7cc0ff; }
+    .role-text-op { color: #c4a3ff; }
+
+    .member-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+
+    .team-lead-card .member-name {
+      font-size: 1.75rem;
+    }
+
+    .team-core-card .member-name {
+      font-size: 1.28rem;
+    }
+
+    /* =========================================================================
+       STORE SECTION — COMING SOON PLACEHOLDER SHOWCASE
+       ========================================================================= */
+    .store-headline-band {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .store-coming-label {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #fffdf7 0%, var(--accent-primary) 55%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.7rem;
+      text-wrap: balance;
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .store-placeholder-card {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.25rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, var(--surface-glass) 100%);
+    }
+
+    .store-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .store-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.9s var(--ease-out);
+    }
+
+    .store-placeholder-card:hover .store-visual::after {
+      transform: translateX(100%);
+    }
+
+    .store-visual svg {
+      width: 58px;
+      height: 58px;
+      opacity: 0.45;
+      color: var(--text-secondary);
+      transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    }
+
+    .store-placeholder-card:hover .store-visual svg {
+      opacity: 0.8;
+      color: var(--accent-primary);
+      transform: scale(1.06);
+    }
+
+    .store-slot-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .store-slot-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       DISCORD COMMUNITY SECTION
+       ========================================================================= */
+    .discord-banner {
+      position: relative;
+      padding: clamp(3rem, 6vw, 4.75rem) clamp(1.75rem, 5vw, 4rem);
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse 75% 85% at 15% 10%, rgba(88, 101, 242, 0.32), transparent 62%),
+        radial-gradient(ellipse 65% 75% at 90% 90%, rgba(143, 99, 255, 0.22), transparent 62%),
+        var(--surface-glass);
+      border: 1px solid rgba(114, 137, 218, 0.28);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.25rem;
+      overflow: hidden;
+    }
+
+    .discord-copy {
+      max-width: 580px;
+    }
+
+    .discord-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #a5b4fc;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .discord-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      text-wrap: balance;
+    }
+
+    .discord-copy p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 54px;
+      padding: 0 2rem;
+      border-radius: 13px;
+      background: var(--discord-blurple);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 18px 42px -12px rgba(88, 101, 242, 0.58);
+      transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .btn-discord:hover {
+      background: var(--discord-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px -12px rgba(88, 101, 242, 0.72);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem 0 3rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-left: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       TOAST NOTIFICATION
+       ========================================================================= */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.75rem;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.8);
+      transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+      max-width: calc(100vw - 2rem);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg {
+      width: 17px;
+      height: 17px;
+      color: #4ade80;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       SCROLL REVEAL & MOTION
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="midnight-flash" id="midnight-flash" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- =====================================================================
+         NAVIGATION BAR (Strict 3-Zone Contract)
+         ===================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="ONEPIECEHOME Home">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8dfa0" />
+                <stop offset="100%" stop-color="#c8922a" />
+              </linearGradient>
+            </defs>
+            <path d="M20 3.5L35 12.2v15.6L20 36.5 5 27.8V12.2L20 3.5z" fill="#0b1120" stroke="url(#navGold)" stroke-width="2" stroke-linejoin="round" />
+            <path d="M20 3.5v16.5m0 0l15-7.8M20 20L5 12.2" stroke="url(#navGold)" stroke-opacity="0.45" stroke-width="1.4" />
+            <path d="M13.5 24.5l2.5-7 4 4.2 4-4.2 2.5 7h-13z" fill="url(#navGold)" />
+          </svg>
+          <span>ONEPIECEHOME</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#server" class="nav-link">Server</a>
+          <a href="#events" class="nav-link">Events</a>
+          <a href="#team" class="nav-link">Team</a>
+          <a href="#store" class="nav-link">Store</a>
+        </nav>
+
+        <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer" class="header-action">
+          Join Discord
+        </a>
+
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#server">Server</a>
+      <a href="#events">Events</a>
+      <a href="#team">Team</a>
+      <a href="#store">Store</a>
+      <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer" class="mobile-cta">Join Discord</a>
+    </nav>
+
+    <main id="top">
+      <!-- ===================================================================
+           1. HERO SECTION
+           =================================================================== -->
+      <section class="hero" aria-label="Welcome to ONEPIECEHOME">
+        <div class="hero-aura" aria-hidden="true">
+          <div class="hero-beams"></div>
+          <div class="hero-orb"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="newyear-hero-banner" id="hero-ny-banner">Happy New Year 2027</div>
+
+          <!-- Hero Emblem Crest -->
+          <svg class="hero-crest" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4d1" />
+                <stop offset="50%" stop-color="#ecc25a" />
+                <stop offset="100%" stop-color="#b88422" />
+              </linearGradient>
+              <linearGradient id="crestInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#141e36" />
+                <stop offset="100%" stop-color="#070a12" />
+              </linearGradient>
+            </defs>
+            <polygon points="36,4 64,20 64,52 36,68 8,52 8,20" fill="url(#crestInner)" stroke="url(#crestGold)" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="36,11 57,23 57,49 36,61 15,49 15,23" fill="none" stroke="url(#crestGold)" stroke-opacity="0.28" stroke-width="1" />
+            <path d="M36 11v25m0 0l21-13M36 36L15 23" stroke="url(#crestGold)" stroke-opacity="0.32" stroke-width="1.2" />
+            <path d="M23 44l4.5-13 8.5 7.5 8.5-7.5 4.5 13H23z" fill="url(#crestGold)" />
+            <rect x="23" y="46.5" width="26" height="3.2" rx="1.6" fill="url(#crestGold)" />
+          </svg>
+
+          <p class="hero-kicker">
+            <span>Minecraft Network</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Java &amp; Bedrock</span>
+          </p>
+
+          <h1 class="hero-title">ONEPIECEHOME</h1>
+
+          <p class="hero-subtitle">
+            A crafted Minecraft world built for both Java and Bedrock players. Join the New Year launch, explore seasonal celebrations, and play alongside a dedicated community.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#server" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span>Join Server</span>
+            </a>
+            <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+              </svg>
+              <span>Discord</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-strip" id="hero-meta-strip">
+            <a href="#server" class="hero-meta-item">
+              <span>Server IP:</span>
+              <strong id="hero-ip-status">Unlocks 10:00 PM IST</strong>
+            </a>
+            <span class="hero-meta-divider" aria-hidden="true">·</span>
+            <a href="#events" class="hero-meta-item">
+              <span id="hero-ny-label">New Year 2027:</span>
+              <strong id="hero-ny-clock">--:--:--</strong>
+            </a>
+          </div>
+        </div>
+
+        <!-- Layered Minecraft-Inspired Voxel Citadel Silhouette -->
+        <div class="hero-landscape" aria-hidden="true">
+          <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice">
+            <!-- Distant Voxel Peaks -->
+            <path class="layer-far" d="M0 340V220h48v-24h36v-18h56v26h44v28h64v-46h32v-36h40v-18h36v32h28v24h58v36h48v-68h32v-28h50v20h40v48h34v18h66v-52h44v-28h36v-16h44v24h38v40h54v-36h38v-22h56v28h46v32h62v-48h36v-18h50v38h36v26h58v-22h42v138H0z" />
+            <!-- Midground Citadel Spires & Stepped Keep -->
+            <path class="layer-mid" d="M0 340V256h68v-20h44v26h52v-54h28v-24h28v24h28v54h72v-22h52v28h66v-60h30v-44h22v-18h20v18h22v44h30v60h56v-18h46v-78h26v-36h38v-22h40v22h38v36h26v78h48v18h58v-42h36v-26h38v26h36v42h64v-66h34v-24h36v24h34v66h56v-28h48v28h62v84H0z" />
+            <!-- Glowing Lantern Windows (Minimal Tasteful Accents) -->
+            <g class="beacon-light" opacity="0.65">
+              <rect x="218" y="218" width="6" height="8" />
+              <rect x="498" y="182" width="6" height="10" />
+              <rect x="514" y="182" width="6" height="10" />
+              <rect x="708" y="138" width="7" height="12" />
+              <rect x="724" y="138" width="7" height="12" />
+              <rect x="716" y="176" width="8" height="14" />
+              <rect x="972" y="212" width="6" height="9" />
+              <rect x="1192" y="196" width="6" height="9" />
+              <rect x="1206" y="196" width="6" height="9" />
+            </g>
+            <!-- Foreground Stepped Terrain -->
+            <path class="layer-near" d="M0 340V282h92v18h84v-24h110v28h128v-20h98v-14h114v24h142v-22h118v18h104v-26h122v22h144v-16h136v70H0z" />
+          </svg>
+        </div>
+        <div class="hero-landscape-fade" aria-hidden="true"></div>
+      </section>
+
+      <!-- ===================================================================
+           2. SERVER SECTION (Java & Bedrock + Automatic 10 PM IST Reveal)
+           =================================================================== -->
+      <section class="section section-hairline" id="server">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-eyebrow">Server Access</p>
+            <h2 class="section-title">Java &amp; Bedrock Editions</h2>
+            <p class="section-desc">
+              Connect seamlessly from PC, console, or mobile. Both server addresses automatically unlock at 10:00 PM IST on December 31, 2026.
+            </p>
+          </div>
+
+          <!-- IP Unlock Countdown Bar -->
+          <div class="ip-countdown-panel reveal" id="ip-countdown-panel">
+            <div class="ip-countdown-copy">
+              <h3 id="ip-panel-title">Server IP Unlock Countdown</h3>
+              <p id="ip-panel-subtitle">Reveals automatically at 10:00 PM IST · December 31, 2026</p>
+            </div>
+
+            <div class="countdown-grid" id="ip-countdown-grid" aria-live="polite" aria-label="Time until server IP unlocks">
+              <div class="cd-unit">
+                <span class="cd-value" id="ip-days">00</span>
+                <span class="cd-label">Days</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span class="cd-value" id="ip-hours">00</span>
+                <span class="cd-label">Hours</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span class="cd-value" id="ip-minutes">00</span>
+                <span class="cd-label">Minutes</span>
+              </div>
+              <span class="cd-colon" aria-hidden="true">:</span>
+              <div class="cd-unit">
+                <span class="cd-value" id="ip-seconds">00</span>
+                <span class="cd-label">Seconds</span>
+              </div>
+            </div>
+
+            <div class="unlocked-confirmation" id="ip-unlocked-status">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Server Addresses Revealed</span>
+            </div>
+          </div>
+
+          <!-- Java & Bedrock Cards -->
+          <div class="server-grid">
+            <!-- Java Edition Card -->
+            <article class="glass-card server-card reveal">
+              <div class="server-card-head">
+                <div class="platform-emblem java" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M12 2.5L21 7.5v9L12 21.5 3 16.5v-9L12 2.5z" />
+                    <path d="M12 21.5v-9m0 0l9-5m-9 5l-9-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="server-card-title">Java Edition</h3>
+                  <p class="server-card-meta">Windows · macOS · Linux</p>
+                </div>
+              </div>
+
+              <div class="address-stack">
+                <div class="address-field">
+                  <div class="address-info">
+                    <span class="address-label">Server Address</span>
+                    <span class="address-value locked-text" id="java-ip-display">Locked until 10:00 PM IST</span>
+                  </div>
+                  <button class="copy-btn" id="copy-java-btn" data-copy-target="java" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Copy IP</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bedrock Edition Card -->
+            <article class="glass-card server-card reveal">
+              <div class="server-card-head">
+                <div class="platform-emblem bedrock" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <polygon points="12 2 20 8.5 17 21 7 21 4 8.5 12 2" />
+                    <line x1="12" y1="2" x2="12" y2="21" />
+                    <line x1="4" y1="8.5" x2="20" y2="8.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="server-card-title">Bedrock Edition</h3>
+                  <p class="server-card-meta">Mobile · Console · Windows Bedrock</p>
+                </div>
+              </div>
+
+              <div class="address-stack">
+                <div class="address-field">
+                  <div class="address-info">
+                    <span class="address-label">Server IP</span>
+                    <span class="address-value locked-text" id="bedrock-ip-display">Locked until 10:00 PM IST</span>
+                  </div>
+                  <button class="copy-btn" id="copy-bedrock-ip-btn" data-copy-target="bedrock-ip" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Copy IP</span>
+                  </button>
+                </div>
+
+                <div class="address-field">
+                  <div class="address-info">
+                    <span class="address-label">Port</span>
+                    <span class="address-value locked-text" id="bedrock-port-display">Locked until 10:00 PM IST</span>
+                  </div>
+                  <button class="copy-btn" id="copy-bedrock-port-btn" data-copy-target="bedrock-port" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Copy Port</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="server-note reveal">
+            Once revealed, copy the address directly into Minecraft Multiplayer (Java) or Add Server (Bedrock).
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. EVENTS SECTION (Christmas -> Automatic New Year 2027 Switch)
+           =================================================================== -->
+      <section class="section section-hairline" id="events">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-eyebrow">Seasonal Events</p>
+            <h2 class="section-title">Holiday &amp; New Year 2027</h2>
+            <p class="section-desc">
+              The entire website transitions automatically from the Christmas theme to the New Year 2027 fireworks celebration at 12:00 AM IST on January 1, 2027.
+            </p>
+          </div>
+
+          <div class="events-grid">
+            <!-- Christmas Event Card -->
+            <article class="glass-card event-card christmas-card reveal">
+              <div class="event-card-body">
+                <div class="event-meta">
+                  <span class="state-label" id="xmas-state-label">Active Now</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Ends Dec 31, 2026</span>
+                </div>
+                <h3>Christmas Celebration</h3>
+                <p>
+                  Before midnight IST, ONEPIECEHOME carries a warm winter atmosphere — deep evergreen lighting, subtle ruby glow, champagne gold accents, and gentle snowfall across the night sky.
+                </p>
+              </div>
+
+              <div class="event-art-row">
+                <span>Theme switches automatically at midnight</span>
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M16 3L21 11h-3l6 9h-4l7 9H5l7-9H8l6-9h-3L16 3z" fill="#2ea877" fill-opacity="0.28" stroke="#6ee7b7" stroke-width="1.4" stroke-linejoin="round" />
+                  <circle cx="16" cy="3" r="2" fill="#ecc25a" />
+                </svg>
+              </div>
+            </article>
+
+            <!-- New Year 2027 Event Card -->
+            <article class="glass-card event-card newyear-card reveal">
+              <div class="event-card-body">
+                <div class="event-meta">
+                  <span class="state-label" id="ny-state-label">Countdown Live</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Jan 1, 2027 · 12:00 AM IST</span>
+                </div>
+                <h3>New Year 2027 Launch</h3>
+                <p>
+                  At the stroke of midnight IST, the network transitions into a royal blue, violet, and gold theme with live sky fireworks and rockets bursting across the canvas.
+                </p>
+              </div>
+
+              <div class="ny-countdown-wrap">
+                <div class="ny-countdown-row" id="ny-countdown-row" aria-live="polite" aria-label="Countdown to New Year 2027 IST">
+                  <div>
+                    <span class="ny-cell-num" id="ny-days">00</span>
+                    <span class="ny-cell-label">Days</span>
+                  </div>
+                  <div>
+                    <span class="ny-cell-num" id="ny-hours">00</span>
+                    <span class="ny-cell-label">Hours</span>
+                  </div>
+                  <div>
+                    <span class="ny-cell-num" id="ny-minutes">00</span>
+                    <span class="ny-cell-label">Minutes</span>
+                  </div>
+                  <div>
+                    <span class="ny-cell-num" id="ny-seconds">00</span>
+                    <span class="ny-cell-label">Seconds</span>
+                  </div>
+                </div>
+
+                <div class="ny-celebration-panel" id="ny-celebration-panel">
+                  <h4>HAPPY NEW YEAR 2027</h4>
+                  <p>Welcome to 2027 on ONEPIECEHOME. Enjoy the fireworks celebration.</p>
+                </div>
+              </div>
+
+              <div class="event-controls">
+                <button type="button" class="ghost-control" id="preview-theme-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v3m0 12v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M3 12h3m12 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12" />
+                  </svg>
+                  <span id="preview-theme-label">Preview 2027 Theme</span>
+                </button>
+                <button type="button" class="ghost-control" id="launch-fireworks-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v6m0 8v6M2 12h6m8 0h6m-4.9-7.1l-4.2 4.2m-1.8 1.8l-4.2 4.2m10.2 0l-4.2-4.2m-1.8-1.8L4.9 4.9" />
+                  </svg>
+                  <span>Launch Fireworks</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. TEAM SECTION (Official Network Roster)
+           =================================================================== -->
+      <section class="section section-hairline" id="team">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <p class="section-eyebrow">Leadership &amp; Staff</p>
+            <h2 class="section-title">Meet the Team</h2>
+            <p class="section-desc">
+              The people building, maintaining, and leading ONEPIECEHOME.
+            </p>
+          </div>
+
+          <!-- Leadership Tier: Owner & Founder -->
+          <div class="team-lead-grid">
+            <article class="glass-card team-lead-card owner-card reveal">
+              <div class="avatar-frame role-owner" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18h18l-2-10-4.5 4.5L12 5l-2.5 7.5L5 8 3 18z" />
+                  <path d="M3 21h18" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-owner">Owner</p>
+                <h3 class="member-name">LUFFY</h3>
+              </div>
+            </article>
+
+            <article class="glass-card team-lead-card founder-card reveal">
+              <div class="avatar-frame role-founder" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 17.5L3 6V3h3l11.5 11.5" />
+                  <path d="M13 19l6-6" />
+                  <path d="M16 16l4 4" />
+                  <path d="M19 21l2-2" />
+                  <path d="M9.5 17.5L21 6V3h-3L6.5 14.5" />
+                  <path d="M11 19l-6-6" />
+                  <path d="M8 16l-4 4" />
+                  <path d="M5 21l-2-2" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-founder">Founder</p>
+                <h3 class="member-name">ZORO</h3>
+              </div>
+            </article>
+          </div>
+
+          <!-- Core Team Tier: 3 Developers + OP -->
+          <div class="team-core-grid">
+            <article class="glass-card team-core-card reveal">
+              <div class="avatar-frame role-dev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                  <line x1="13.5" y1="5" x2="10.5" y2="19" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-dev">Developer</p>
+                <h3 class="member-name">DADDY_FOX</h3>
+              </div>
+            </article>
+
+            <article class="glass-card team-core-card reveal">
+              <div class="avatar-frame role-dev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                  <line x1="13.5" y1="5" x2="10.5" y2="19" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-dev">Developer</p>
+                <h3 class="member-name">gondx__</h3>
+              </div>
+            </article>
+
+            <article class="glass-card team-core-card reveal">
+              <div class="avatar-frame role-dev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                  <line x1="13.5" y1="5" x2="10.5" y2="19" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-dev">Developer</p>
+                <h3 class="member-name">TENSAIMYSH</h3>
+              </div>
+            </article>
+
+            <article class="glass-card team-core-card reveal">
+              <div class="avatar-frame role-op" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-op">OP</p>
+                <h3 class="member-name">SANJI</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. STORE SECTION (Coming Soon Placeholder Cards — No Fake Items)
+           =================================================================== -->
+      <section class="section section-hairline" id="store">
+        <div class="container">
+          <div class="store-headline-band reveal">
+            <p class="section-eyebrow">Official Store</p>
+            <h2 class="store-coming-label">STORE COMING SOON</h2>
+            <p class="section-desc" style="max-width: 52ch; margin-inline: auto;">
+              Our official network store is currently in preparation. Follow announcements on Discord for launch details.
+            </p>
+          </div>
+
+          <div class="store-grid">
+            <article class="glass-card store-placeholder-card reveal">
+              <div class="store-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M12 2.5L21 7.5v9L12 21.5 3 16.5v-9L12 2.5z" />
+                  <path d="M12 21.5v-9m0 0l9-5m-9 5l-9-5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="store-slot-title">Unannounced</h3>
+                <p class="store-slot-meta">Coming soon</p>
+              </div>
+            </article>
+
+            <article class="glass-card store-placeholder-card reveal">
+              <div class="store-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="10" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="store-slot-title">Unannounced</h3>
+                <p class="store-slot-meta">Coming soon</p>
+              </div>
+            </article>
+
+            <article class="glass-card store-placeholder-card reveal">
+              <div class="store-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                  <polygon points="12 2 20 8.5 17 21 7 21 4 8.5 12 2" />
+                  <line x1="12" y1="2" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="store-slot-title">Unannounced</h3>
+                <p class="store-slot-meta">Coming soon</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. DISCORD COMMUNITY SECTION
+           =================================================================== -->
+      <section class="section" id="discord">
+        <div class="container">
+          <div class="discord-banner reveal">
+            <div class="discord-copy">
+              <div class="discord-brand-row">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                </svg>
+                <span>Official Discord</span>
+              </div>
+              <h2>Join the Community</h2>
+              <p>
+                Connect directly with the ONEPIECEHOME players and staff, receive instant launch notifications, and stay up to date on upcoming events and the store release.
+              </p>
+            </div>
+
+            <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer" class="btn-discord">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+              </svg>
+              <span>Join Discord Server</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="footer-brand">ONEPIECEHOME</span>
+          <span class="footer-copy">© 2026–2027</span>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#server">Server</a>
+          <a href="#events">Events</a>
+          <a href="#team">Team</a>
+          <a href="#store">Store</a>
+          <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer">Discord</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Copy Confirmation Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- =======================================================================
+       VANILLA JAVASCRIPT: COUNTDOWNS, THEME SWITCH, COPY, PARTICLES & FIREWORKS
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         1. EXACT CONFIGURATION & IST TIMESTAMPS
+         --------------------------------------------------------------------- */
+      var SERVER_DATA = {
+        java: 'paid52.skilloraclouds.com:20009',
+        bedrockIp: 'paid52.skilloraclouds.com',
+        bedrockPort: '20023'
+      };
+
+      // Exact Indian Standard Time (+05:30) epoch targets
+      var IP_UNLOCK_TIME = new Date('2026-12-31T22:00:00+05:30').getTime();
+      var NEW_YEAR_TIME = new Date('2027-01-01T00:00:00+05:30').getTime();
+
+      var prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var isPreviewingNewYear = false;
+      var ipAlreadyUnlocked = false;
+      var newYearTriggered = false;
+
+      /* ---------------------------------------------------------------------
+         2. DOM REFERENCES
+         --------------------------------------------------------------------- */
+      var rootEl = document.documentElement;
+      var headerEl = document.getElementById('site-header');
+      var mobileToggle = document.getElementById('mobile-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var midnightFlash = document.getElementById('midnight-flash');
+
+      var ipPanel = document.getElementById('ip-countdown-panel');
+      var ipPanelTitle = document.getElementById('ip-panel-title');
+      var ipPanelSubtitle = document.getElementById('ip-panel-subtitle');
+      var ipDays = document.getElementById('ip-days');
+      var ipHours = document.getElementById('ip-hours');
+      var ipMinutes = document.getElementById('ip-minutes');
+      var ipSeconds = document.getElementById('ip-seconds');
+      var heroIpStatus = document.getElementById('hero-ip-status');
+
+      var javaIpDisplay = document.getElementById('java-ip-display');
+      var bedrockIpDisplay = document.getElementById('bedrock-ip-display');
+      var bedrockPortDisplay = document.getElementById('bedrock-port-display');
+
+      var copyJavaBtn = document.getElementById('copy-java-btn');
+      var copyBedrockIpBtn = document.getElementById('copy-bedrock-ip-btn');
+      var copyBedrockPortBtn = document.getElementById('copy-bedrock-port-btn');
+
+      var nyDays = document.getElementById('ny-days');
+      var nyHours = document.getElementById('ny-hours');
+      var nyMinutes = document.getElementById('ny-minutes');
+      var nySeconds = document.getElementById('ny-seconds');
+      var heroNyLabel = document.getElementById('hero-ny-label');
+      var heroNyClock = document.getElementById('hero-ny-clock');
+
+      var xmasStateLabel = document.getElementById('xmas-state-label');
+      var nyStateLabel = document.getElementById('ny-state-label');
+      var previewThemeBtn = document.getElementById('preview-theme-btn');
+      var previewThemeLabel = document.getElementById('preview-theme-label');
+      var launchFireworksBtn = document.getElementById('launch-fireworks-btn');
+
+      var toastEl = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-message');
+      var toastTimer = null;
+
+      /* ---------------------------------------------------------------------
+         3. HELPERS
+         --------------------------------------------------------------------- */
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function splitDuration(ms) {
+        var clamped = Math.max(0, ms);
+        var totalSeconds = Math.floor(clamped / 1000);
+        return {
+          days: Math.floor(totalSeconds / 86400),
+          hours: Math.floor((totalSeconds % 86400) / 3600),
+          minutes: Math.floor((totalSeconds % 3600) / 60),
+          seconds: totalSeconds % 60
+        };
+      }
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error('Copy failed'));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         4. STICKY HEADER & MOBILE MENU
+         --------------------------------------------------------------------- */
+      function handleScroll() {
+        headerEl.classList.toggle('scrolled', window.scrollY > 24);
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('open', open);
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+
+      mobileToggle.addEventListener('click', function () {
+        setMobileMenu(!mobileMenu.classList.contains('open'));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          setMobileMenu(false);
+        }
+      });
+
+      /* ---------------------------------------------------------------------
+         5. SERVER IP UNLOCK & COPY HANDLERS
+         --------------------------------------------------------------------- */
+      function revealServerIPs() {
+        if (ipAlreadyUnlocked) return;
+        ipAlreadyUnlocked = true;
+
+        ipPanel.classList.add('unlocked');
+        ipPanelTitle.textContent = 'Server Addresses Are Live';
+        ipPanelSubtitle.textContent = 'Copy your edition address below and join ONEPIECEHOME';
+        heroIpStatus.textContent = 'Addresses Live';
+
+        javaIpDisplay.textContent = SERVER_DATA.java;
+        javaIpDisplay.classList.remove('locked-text');
+
+        bedrockIpDisplay.textContent = SERVER_DATA.bedrockIp;
+        bedrockIpDisplay.classList.remove('locked-text');
+
+        bedrockPortDisplay.textContent = SERVER_DATA.bedrockPort;
+        bedrockPortDisplay.classList.remove('locked-text');
+
+        copyJavaBtn.disabled = false;
+        copyBedrockIpBtn.disabled = false;
+        copyBedrockPortBtn.disabled = false;
+      }
+
+      function bindCopyButton(btn, valueGetter, labelText, toastLabel) {
+        var resetTimer = null;
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          var text = valueGetter();
+          copyToClipboard(text).then(function () {
+            btn.classList.add('copied');
+            btn.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' +
+              '<span>Copied</span>';
+            showToast(toastLabel + ' copied: ' + text);
+
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              btn.classList.remove('copied');
+              btn.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                '<span>' + labelText + '</span>';
+            }, 2200);
+          }).catch(function () {
+            showToast('Copy manually: ' + text);
+          });
+        });
+      }
+
+      bindCopyButton(copyJavaBtn, function () { return SERVER_DATA.java; }, 'Copy IP', 'Java IP');
+      bindCopyButton(copyBedrockIpBtn, function () { return SERVER_DATA.bedrockIp; }, 'Copy IP', 'Bedrock IP');
+      bindCopyButton(copyBedrockPortBtn, function () { return SERVER_DATA.bedrockPort; }, 'Copy Port', 'Bedrock Port');
+
+      /* ---------------------------------------------------------------------
+         6. THEME SWITCH ENGINE (Christmas -> New Year 2027)
+         --------------------------------------------------------------------- */
+      function applyTheme(themeName, celebrate) {
+        rootEl.setAttribute('data-theme', themeName);
+        if (themeName === 'newyear') {
+          xmasStateLabel.textContent = 'Concluded';
+          nyStateLabel.textContent = isPreviewingNewYear ? 'Preview Active' : 'Live Celebration';
+          heroNyLabel.textContent = 'Celebration:';
+          heroNyClock.textContent = 'HAPPY NEW YEAR 2027';
+          if (celebrate && !prefersReducedMotion) {
+            midnightFlash.classList.add('active');
+            setTimeout(function () {
+              midnightFlash.classList.remove('active');
+            }, 650);
+            launchSalvo(4);
+          }
+        } else {
+          xmasStateLabel.textContent = 'Active Now';
+          nyStateLabel.textContent = 'Countdown Live';
+          heroNyLabel.textContent = 'New Year 2027:';
+        }
+      }
+
+      previewThemeBtn.addEventListener('click', function () {
+        if (Date.now() >= NEW_YEAR_TIME) {
+          launchSalvo(5);
+          return;
+        }
+        isPreviewingNewYear = !isPreviewingNewYear;
+        if (isPreviewingNewYear) {
+          previewThemeLabel.textContent = 'Return to Live Theme';
+          applyTheme('newyear', true);
+        } else {
+          previewThemeLabel.textContent = 'Preview 2027 Theme';
+          applyTheme('christmas', false);
+          updateCountdowns();
+        }
+      });
+
+      launchFireworksBtn.addEventListener('click', function () {
+        if (!prefersReducedMotion) launchSalvo(5);
+      });
+
+      /* ---------------------------------------------------------------------
+         7. LIVE IST COUNTDOWN LOOP
+         --------------------------------------------------------------------- */
+      function updateCountdowns() {
+        var now = Date.now();
+
+        // IP Unlock Countdown (10:00 PM IST, Dec 31, 2026)
+        var ipRemaining = IP_UNLOCK_TIME - now;
+        if (ipRemaining <= 0) {
+          revealServerIPs();
+        } else {
+          var ipParts = splitDuration(ipRemaining);
+          ipDays.textContent = pad(ipParts.days);
+          ipHours.textContent = pad(ipParts.hours);
+          ipMinutes.textContent = pad(ipParts.minutes);
+          ipSeconds.textContent = pad(ipParts.seconds);
+          heroIpStatus.textContent = ipParts.days > 0
+            ? ipParts.days + 'd ' + pad(ipParts.hours) + 'h ' + pad(ipParts.minutes) + 'm'
+            : pad(ipParts.hours) + ':' + pad(ipParts.minutes) + ':' + pad(ipParts.seconds);
+        }
+
+        // New Year 2027 Countdown (12:00 AM IST, Jan 1, 2027)
+        var nyRemaining = NEW_YEAR_TIME - now;
+        if (nyRemaining <= 0) {
+          previewThemeBtn.style.display = 'none';
+          if (!newYearTriggered) {
+            newYearTriggered = true;
+            isPreviewingNewYear = false;
+            applyTheme('newyear', true);
+          }
+        } else {
+          var nyParts = splitDuration(nyRemaining);
+          nyDays.textContent = pad(nyParts.days);
+          nyHours.textContent = pad(nyParts.hours);
+          nyMinutes.textContent = pad(nyParts.minutes);
+          nySeconds.textContent = pad(nyParts.seconds);
+
+          if (!isPreviewingNewYear) {
+            heroNyClock.textContent = nyParts.days > 0
+              ? nyParts.days + 'd ' + pad(nyParts.hours) + 'h ' + pad(nyParts.minutes) + 'm'
+              : pad(nyParts.hours) + ':' + pad(nyParts.minutes) + ':' + pad(nyParts.seconds);
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         8. SCROLL REVEAL (Lightweight IntersectionObserver)
+         --------------------------------------------------------------------- */
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* ---------------------------------------------------------------------
+         9. UNIFIED CANVAS ENGINE:
+            - Stars & ambient drifting dust motes (Both Themes)
+            - Delicate drifting snow (Christmas Mode)
+            - Realistic Multi-Stage Fireworks & Rockets (New Year 2027 Mode)
+         --------------------------------------------------------------------- */
+      var canvas = document.getElementById('sky-canvas');
+      var ctx = canvas.getContext('2d');
+      var width = 0;
+      var height = 0;
+      var dpr = 1;
+      var isMobile = window.innerWidth < 768;
+
+      var stars = [];
+      var particles = [];
+      var snowFlakes = [];
+      var rockets = [];
+      var sparks = [];
+      var skyFlashes = [];
+      var lastFireworkTime = 0;
+      var animFrameId = null;
+
+      var FIREWORK_PALETTES = [
+        ['#fae39f', '#ecc25a', '#ffffff'],
+        ['#79b8ff', '#3c9bff', '#e0f2fe'],
+        ['#c4a3ff', '#8f63ff', '#f5f3ff'],
+        ['#f8dfa0', '#60a5fa', '#c084fc'],
+        ['#ff9eb5', '#ffd166', '#ffffff']
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        isMobile = width < 768;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seedAmbient();
+      }
+
+      function seedAmbient() {
+        var starCount = isMobile ? 48 : 95;
+        var dustCount = isMobile ? 16 : 32;
+        var snowCount = isMobile ? 28 : 56;
+
+        stars = [];
+        for (var i = 0; i < starCount; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height * 0.85,
+            r: Math.random() * 1.4 + 0.35,
+            alpha: Math.random() * 0.55 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.015 + 0.006
+          });
+        }
+
+        particles = [];
+        for (var j = 0; j < dustCount; j++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.9 + 0.6,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -Math.random() * 0.28 - 0.08,
+            alpha: Math.random() * 0.45 + 0.12
+          });
+        }
+
+        snowFlakes = [];
+        for (var k = 0; k < snowCount; k++) {
+          snowFlakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.1 + 0.8,
+            vy: Math.random() * 0.65 + 0.28,
+            vx: Math.random() * 0.35 - 0.175,
+            drift: Math.random() * Math.PI * 2,
+            alpha: Math.random() * 0.48 + 0.16
+          });
+        }
+      }
+
+      function spawnRocket(customX) {
+        var maxRockets = isMobile ? 3 : 6;
+        if (rockets.length >= maxRockets) return;
+
+        var startX = typeof customX === 'number'
+          ? customX
+          : width * (0.12 + Math.random() * 0.76);
+        var targetY = height * (0.14 + Math.random() * 0.34);
+        var palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+        var patterns = ['chrysanthemum', 'willow', 'ring'];
+        var pattern = patterns[Math.floor(Math.random() * patterns.length)];
+
+        rockets.push({
+          x: startX,
+          y: height + 10,
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: -(Math.random() * 3.4 + 9.2),
+          targetY: targetY,
+          palette: palette,
+          pattern: pattern,
+          trail: []
+        });
+      }
+
+      function launchSalvo(count) {
+        for (var i = 0; i < count; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              spawnRocket(width * (0.16 + ((idx + Math.random() * 0.6) / count) * 0.68));
+            }, idx * 210);
+          })(i);
+        }
+      }
+
+      function explodeRocket(rocket) {
+        var baseCount = rocket.pattern === 'ring' ? 38 : (isMobile ? 42 : 68);
+        var cx = rocket.x;
+        var cy = rocket.y;
+
+        skyFlashes.push({
+          x: cx,
+          y: cy,
+          r: isMobile ? 120 : 190,
+          color: rocket.palette[0],
+          alpha: 0.22
+        });
+
+        for (var i = 0; i < baseCount; i++) {
+          var angle = (Math.PI * 2 * i) / baseCount + (Math.random() - 0.5) * 0.09;
+          var speed;
+          var decay;
+          var gravity;
+
+          if (rocket.pattern === 'ring') {
+            speed = 3.8 + Math.random() * 0.45;
+            decay = 0.015 + Math.random() * 0.006;
+            gravity = 0.032;
+          } else if (rocket.pattern === 'willow') {
+            speed = Math.random() * 3.6 + 1.0;
+            decay = 0.009 + Math.random() * 0.005;
+            gravity = 0.068;
+          } else {
+            speed = Math.random() * 4.5 + 1.1;
+            decay = 0.013 + Math.random() * 0.008;
+            gravity = 0.044;
+          }
+
+          var color = rocket.palette[Math.floor(Math.random() * rocket.palette.length)];
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: decay,
+            gravity: gravity,
+            color: color,
+            size: Math.random() * 1.9 + 1.0,
+            history: []
+          });
+        }
+      }
+
+      function renderFrame(timestamp) {
+        var isNewYear = rootEl.getAttribute('data-theme') === 'newyear';
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Twinkling Stars
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          s.phase += s.speed;
+          var twinkle = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+          ctx.fillStyle = 'rgba(235, 242, 255, ' + twinkle.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Ambient Sky Flashes (during fireworks)
+        for (var f = skyFlashes.length - 1; f >= 0; f--) {
+          var fl = skyFlashes[f];
+          var grad = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r);
+          grad.addColorStop(0, fl.color);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = fl.alpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          fl.alpha -= 0.014;
+          if (fl.alpha <= 0) skyFlashes.splice(f, 1);
+        }
+
+        // 3. Drifting Golden / Blue Atmospheric Motes
+        var moteColor = isNewYear ? 'rgba(130, 185, 255, ' : 'rgba(236, 194, 90, ';
+        for (var p = 0; p < particles.length; p++) {
+          var m = particles[p];
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          if (m.x < -10) m.x = width + 10;
+          if (m.x > width + 10) m.x = -10;
+          ctx.fillStyle = moteColor + m.alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4. Christmas Snowfall (Only active before New Year 2027)
+        if (!isNewYear) {
+          for (var k = 0; k < snowFlakes.length; k++) {
+            var flake = snowFlakes[k];
+            flake.drift += 0.012;
+            flake.x += flake.vx + Math.sin(flake.drift) * 0.25;
+            flake.y += flake.vy;
+            if (flake.y > height + 8) {
+              flake.y = -8;
+              flake.x = Math.random() * width;
+            }
+            if (flake.x > width + 8) flake.x = -8;
+            if (flake.x < -8) flake.x = width + 8;
+
+            ctx.fillStyle = 'rgba(240, 246, 255, ' + flake.alpha.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 5. Realistic New Year 2027 Rockets & Fireworks
+        if (isNewYear && !prefersReducedMotion) {
+          var interval = isMobile ? 1550 : 980;
+          if (timestamp - lastFireworkTime > interval) {
+            spawnRocket();
+            if (!isMobile && Math.random() < 0.35) {
+              spawnRocket();
+            }
+            lastFireworkTime = timestamp;
+          }
+        }
+
+        // Update rockets
+        for (var r = rockets.length - 1; r >= 0; r--) {
+          var rk = rockets[r];
+          rk.trail.push({ x: rk.x, y: rk.y });
+          if (rk.trail.length > 9) rk.trail.shift();
+
+          rk.x += rk.vx;
+          rk.y += rk.vy;
+          rk.vy += 0.12;
+
+          // Rocket trail
+          if (rk.trail.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(rk.trail[0].x, rk.trail[0].y);
+            for (var t = 1; t < rk.trail.length; t++) {
+              ctx.lineTo(rk.trail[t].x, rk.trail[t].y);
+            }
+            ctx.strokeStyle = 'rgba(255, 224, 150, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Rocket glowing head
+          ctx.fillStyle = '#fff9e6';
+          ctx.beginPath();
+          ctx.arc(rk.x, rk.y, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (rk.y <= rk.targetY || rk.vy >= -0.8) {
+            explodeRocket(rk);
+            rockets.splice(r, 1);
+          }
+        }
+
+        // Update firework sparks
+        ctx.globalCompositeOperation = 'lighter';
+        for (var sp = sparks.length - 1; sp >= 0; sp--) {
+          var pt = sparks[sp];
+          pt.history.push({ x: pt.x, y: pt.y });
+          if (pt.history.length > 5) pt.history.shift();
+
+          pt.vx *= 0.972;
+          pt.vy *= 0.972;
+          pt.vy += pt.gravity;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.alpha -= pt.decay;
+
+          if (pt.alpha <= 0.01) {
+            sparks.splice(sp, 1);
+            continue;
+          }
+
+          if (pt.history.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(pt.history[0].x, pt.history[0].y);
+            for (var h = 1; h < pt.history.length; h++) {
+              ctx.lineTo(pt.history[h].x, pt.history[h].y);
+            }
+            ctx.strokeStyle = pt.color;
+            ctx.globalAlpha = pt.alpha * 0.65;
+            ctx.lineWidth = pt.size;
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = pt.alpha;
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+
+        animFrameId = window.requestAnimationFrame(renderFrame);
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        } else if (!document.hidden && !animFrameId && !prefersReducedMotion) {
+          animFrameId = window.requestAnimationFrame(renderFrame);
+        }
+      });
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 160);
+      });
+
+      /* ---------------------------------------------------------------------
+         10. BOOT SEQUENCE
+         --------------------------------------------------------------------- */
+      resizeCanvas();
+      updateCountdowns();
+      setInterval(updateCountdowns, 1000);
+
+      if (!prefersReducedMotion) {
+        animFrameId = window.requestAnimationFrame(renderFrame);
+      }
+    })();
+  </script>
+</body>
+</html>

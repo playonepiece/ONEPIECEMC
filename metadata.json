@@ -1,0 +1,6 @@
+{
+  "name": "ONEPIECEHOME",
+  "description": "Official Minecraft network website for ONEPIECEHOME — featuring Java & Bedrock server access with IST unlock countdown, Christmas-to-New Year 2027 automatic theme switch with fireworks, team roster, store preview, and Discord community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
