@@ -62,31 +62,31 @@
 
     /* Christmas Theme (Active Before Midnight IST, Jan 1, 2027) */
     html[data-theme="christmas"] {
-      --bg-base: #06090e;
-      --bg-elevated: #0b111a;
-      --bg-midnight: #09121b;
-      --bg-tint: #130b14;
+      --bg-base: #06110e;
+      --bg-elevated: #0c1b16;
+      --bg-midnight: #0a1f18;
+      --bg-tint: #1b0c11;
 
-      --surface-glass: rgba(12, 18, 28, 0.68);
-      --surface-glass-strong: rgba(10, 15, 24, 0.88);
-      --surface-recessed: rgba(4, 7, 12, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(236, 194, 90, 0.28);
+      --surface-glass: rgba(11, 25, 20, 0.72);
+      --surface-glass-strong: rgba(8, 18, 15, 0.90);
+      --surface-recessed: rgba(4, 10, 8, 0.76);
+      --border-subtle: rgba(255, 232, 200, 0.10);
+      --border-strong: rgba(244, 198, 93, 0.36);
 
-      --accent-primary: #ecc25a;
-      --accent-primary-ink: #0a0906;
-      --accent-secondary: #2ea877;
-      --accent-tertiary: #d94848;
-      --accent-glow: rgba(236, 194, 90, 0.28);
-      --ambient-a: rgba(25, 110, 79, 0.24);
-      --ambient-b: rgba(185, 48, 56, 0.18);
-      --ambient-c: rgba(236, 194, 90, 0.11);
-      --hero-title-grad: linear-gradient(180deg, #fffdf7 0%, #f5e2ae 55%, #d6a43e 100%);
-      --mountain-far: #0a1520;
-      --mountain-mid: #081018;
-      --mountain-near: #060a10;
-      --beacon-color: #f4c65d;
-      --theme-transition-flash: rgba(217, 72, 72, 0.04);
+      --accent-primary: #f4c65d;
+      --accent-primary-ink: #120c04;
+      --accent-secondary: #34c287;
+      --accent-tertiary: #e0454c;
+      --accent-glow: rgba(224, 69, 76, 0.34);
+      --ambient-a: rgba(24, 138, 86, 0.34);
+      --ambient-b: rgba(205, 38, 52, 0.28);
+      --ambient-c: rgba(244, 198, 93, 0.19);
+      --hero-title-grad: linear-gradient(180deg, #fffdf8 0%, #fae3a2 52%, #e09c38 100%);
+      --mountain-far: #0c211b;
+      --mountain-mid: #081713;
+      --mountain-near: #050f0c;
+      --beacon-color: #f46d5d;
+      --theme-transition-flash: rgba(224, 69, 76, 0.05);
     }
 
     /* New Year 2027 Theme (Active At/After Jan 1, 2027 12:00 AM IST) */
@@ -592,6 +592,77 @@
       padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
     }
 
+    /* Christmas Overhead Festive Lights Garland (Visible before midnight IST) */
+    .xmas-garland {
+      position: fixed;
+      top: calc(var(--header-h) - 2px);
+      left: 0;
+      right: 0;
+      height: 54px;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    html[data-theme="christmas"] .xmas-garland {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .xmas-garland svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .xmas-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbTwinkle 3.2s ease-in-out infinite;
+    }
+    .xmas-bulb.b2 { animation-delay: 0.7s; animation-duration: 3.8s; }
+    .xmas-bulb.b3 { animation-delay: 1.4s; animation-duration: 2.9s; }
+    .xmas-bulb.b4 { animation-delay: 2.1s; animation-duration: 4.1s; }
+
+    @keyframes bulbTwinkle {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.42; }
+    }
+
+    /* Snowcaps on the Voxel Citadel (Christmas Mode Only) */
+    .hero-landscape .xmas-snowcap {
+      fill: rgba(235, 248, 255, 0.22);
+      opacity: 0;
+      transition: opacity 1s var(--ease-out);
+    }
+
+    html[data-theme="christmas"] .hero-landscape .xmas-snowcap {
+      opacity: 1;
+    }
+
+    /* Seasonal Hero Banners */
+    .xmas-hero-banner {
+      display: none;
+      margin: 0 auto 1.25rem;
+      padding: 0.35rem 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.88rem, 1.55vw, 1.05rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #6ee7b7 0%, #fae3a2 50%, #ff8787 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fadeUpIn 0.7s var(--ease-out) both;
+    }
+
+    html[data-theme="christmas"] .xmas-hero-banner {
+      display: block;
+    }
+
     /* New Year 2027 Celebratory Banner (Hidden before midnight IST unless previewed) */
     .newyear-hero-banner {
       display: none;
@@ -782,6 +853,10 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
       pointer-events: none;
+    }
+
+    html[data-theme="christmas"] .glass-card::before {
+      background: linear-gradient(90deg, transparent, rgba(52, 194, 135, 0.42) 25%, rgba(244, 198, 93, 0.52) 50%, rgba(224, 69, 76, 0.42) 75%, transparent);
     }
 
     .glass-card:hover {
@@ -1267,11 +1342,18 @@
 
     .team-core-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 900px) {
       .team-core-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1279,7 +1361,8 @@
 
     @media (max-width: 680px) {
       .team-lead-grid,
-      .team-core-grid {
+      .team-core-grid,
+      .team-staff-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1354,6 +1437,12 @@
       color: #c4b5fd;
     }
 
+    .avatar-frame.role-admin {
+      border-color: rgba(248, 113, 113, 0.45);
+      box-shadow: 0 12px 28px -14px rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
     .avatar-frame svg {
       width: 36px;
       height: 36px;
@@ -1376,6 +1465,7 @@
     .role-text-founder { color: #6ee7b7; }
     .role-text-dev { color: #7cc0ff; }
     .role-text-op { color: #c4a3ff; }
+    .role-text-admin { color: #fca5a5; }
 
     .member-name {
       font-family: var(--font-display);
@@ -1751,6 +1841,42 @@
       <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener noreferrer" class="mobile-cta">Join Discord</a>
     </nav>
 
+    <!-- Delicate Overhead Holiday Lights Garland (Auto-hides at 12:00 AM IST) -->
+    <div class="xmas-garland" aria-hidden="true">
+      <svg viewBox="0 0 1440 54" preserveAspectRatio="xMidYMin slice">
+        <defs>
+          <filter id="bulbGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path d="M0 4 Q120 34 240 6 T480 6 T720 6 T960 6 T1200 6 T1440 6" fill="none" stroke="rgba(20,58,42,0.85)" stroke-width="2" />
+        <g filter="url(#bulbGlow)">
+          <circle class="xmas-bulb b1" cx="72" cy="18" r="3.4" fill="#f4c65d" />
+          <circle class="xmas-bulb b2" cx="120" cy="21" r="3.6" fill="#ff5a5f" />
+          <circle class="xmas-bulb b3" cx="172" cy="17" r="3.4" fill="#34c287" />
+          <circle class="xmas-bulb b4" cx="312" cy="17" r="3.4" fill="#ff5a5f" />
+          <circle class="xmas-bulb b1" cx="360" cy="21" r="3.6" fill="#f4c65d" />
+          <circle class="xmas-bulb b2" cx="412" cy="17" r="3.4" fill="#34c287" />
+          <circle class="xmas-bulb b3" cx="552" cy="18" r="3.4" fill="#34c287" />
+          <circle class="xmas-bulb b4" cx="600" cy="21" r="3.6" fill="#ff5a5f" />
+          <circle class="xmas-bulb b1" cx="652" cy="17" r="3.4" fill="#f4c65d" />
+          <circle class="xmas-bulb b2" cx="792" cy="18" r="3.4" fill="#f4c65d" />
+          <circle class="xmas-bulb b3" cx="840" cy="21" r="3.6" fill="#34c287" />
+          <circle class="xmas-bulb b4" cx="892" cy="17" r="3.4" fill="#ff5a5f" />
+          <circle class="xmas-bulb b1" cx="1032" cy="17" r="3.4" fill="#ff5a5f" />
+          <circle class="xmas-bulb b2" cx="1080" cy="21" r="3.6" fill="#f4c65d" />
+          <circle class="xmas-bulb b3" cx="1132" cy="18" r="3.4" fill="#34c287" />
+          <circle class="xmas-bulb b4" cx="1272" cy="18" r="3.4" fill="#34c287" />
+          <circle class="xmas-bulb b1" cx="1320" cy="21" r="3.6" fill="#ff5a5f" />
+          <circle class="xmas-bulb b2" cx="1372" cy="17" r="3.4" fill="#f4c65d" />
+        </g>
+      </svg>
+    </div>
+
     <main id="top">
       <!-- ===================================================================
            1. HERO SECTION
@@ -1762,6 +1888,7 @@
         </div>
 
         <div class="container hero-content">
+          <div class="xmas-hero-banner" id="hero-xmas-banner">Merry Christmas · Winter Celebration</div>
           <div class="newyear-hero-banner" id="hero-ny-banner">Happy New Year 2027</div>
 
           <!-- Hero Emblem Crest -->
@@ -1831,8 +1958,22 @@
             <path class="layer-far" d="M0 340V220h48v-24h36v-18h56v26h44v28h64v-46h32v-36h40v-18h36v32h28v24h58v36h48v-68h32v-28h50v20h40v48h34v18h66v-52h44v-28h36v-16h44v24h38v40h54v-36h38v-22h56v28h46v32h62v-48h36v-18h50v38h36v26h58v-22h42v138H0z" />
             <!-- Midground Citadel Spires & Stepped Keep -->
             <path class="layer-mid" d="M0 340V256h68v-20h44v26h52v-54h28v-24h28v24h28v54h72v-22h52v28h66v-60h30v-44h22v-18h20v18h22v44h30v60h56v-18h46v-78h26v-36h38v-22h40v22h38v36h26v78h48v18h58v-42h36v-26h38v26h36v42h64v-66h34v-24h36v24h34v66h56v-28h48v28h62v84H0z" />
+            <!-- Frosted Snowcaps on Voxel Peaks & Citadel (Christmas Mode Only) -->
+            <g class="xmas-snowcap">
+              <rect x="84" y="178" width="56" height="5" />
+              <rect x="282" y="120" width="40" height="5" />
+              <rect x="486" y="124" width="50" height="5" />
+              <rect x="706" y="96" width="36" height="6" />
+              <rect x="920" y="122" width="56" height="5" />
+              <rect x="1156" y="138" width="50" height="5" />
+              <rect x="192" y="178" width="28" height="5" />
+              <rect x="486" y="134" width="20" height="5" />
+              <rect x="698" y="106" width="40" height="6" />
+              <rect x="960" y="182" width="38" height="5" />
+              <rect x="1178" y="160" width="36" height="5" />
+            </g>
             <!-- Glowing Lantern Windows (Minimal Tasteful Accents) -->
-            <g class="beacon-light" opacity="0.65">
+            <g class="beacon-light" opacity="0.72">
               <rect x="218" y="218" width="6" height="8" />
               <rect x="498" y="182" width="6" height="10" />
               <rect x="514" y="182" width="6" height="10" />
@@ -2132,7 +2273,7 @@
             </article>
           </div>
 
-          <!-- Core Team Tier: 3 Developers + OP -->
+          <!-- Developers Tier: 3 Equal Cards -->
           <div class="team-core-grid">
             <article class="glass-card team-core-card reveal">
               <div class="avatar-frame role-dev" aria-hidden="true">
@@ -2175,8 +2316,11 @@
                 <h3 class="member-name">TENSAIMYSH</h3>
               </div>
             </article>
+          </div>
 
-            <article class="glass-card team-core-card reveal">
+          <!-- Operations & Staff Tier: OP & Admin -->
+          <div class="team-staff-grid">
+            <article class="glass-card team-lead-card reveal">
               <div class="avatar-frame role-op" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -2186,6 +2330,18 @@
               <div>
                 <p class="member-role role-text-op">OP</p>
                 <h3 class="member-name">SANJI</h3>
+              </div>
+            </article>
+
+            <article class="glass-card team-lead-card reveal">
+              <div class="avatar-frame role-admin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <div>
+                <p class="member-role role-text-admin">Admin</p>
+                <h3 class="member-name">HUNTER</h3>
               </div>
             </article>
           </div>
@@ -2671,7 +2827,6 @@
       function seedAmbient() {
         var starCount = isMobile ? 48 : 95;
         var dustCount = isMobile ? 16 : 32;
-        var snowCount = isMobile ? 28 : 56;
 
         stars = [];
         for (var i = 0; i < starCount; i++) {
@@ -2697,16 +2852,21 @@
           });
         }
 
+        var snowCount = isMobile ? 48 : 96;
         snowFlakes = [];
         for (var k = 0; k < snowCount; k++) {
+          var isStar = k % 11 === 0;
           snowFlakes.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 2.1 + 0.8,
-            vy: Math.random() * 0.65 + 0.28,
-            vx: Math.random() * 0.35 - 0.175,
+            r: isStar ? (Math.random() * 2.2 + 2.8) : (Math.random() * 2.5 + 0.8),
+            vy: Math.random() * 0.95 + 0.35,
+            vx: Math.random() * 0.55 - 0.15,
             drift: Math.random() * Math.PI * 2,
-            alpha: Math.random() * 0.48 + 0.16
+            alpha: isStar ? (Math.random() * 0.35 + 0.48) : (Math.random() * 0.5 + 0.22),
+            star: isStar,
+            rot: Math.random() * Math.PI,
+            rotSpeed: (Math.random() - 0.5) * 0.012
           });
         }
       }
@@ -2843,24 +3003,41 @@
           ctx.fill();
         }
 
-        // 4. Christmas Snowfall (Only active before New Year 2027)
+        // 4. Christmas Multi-Depth Snowfall & Crystalline Starflakes (Only active before New Year 2027)
         if (!isNewYear) {
           for (var k = 0; k < snowFlakes.length; k++) {
             var flake = snowFlakes[k];
-            flake.drift += 0.012;
-            flake.x += flake.vx + Math.sin(flake.drift) * 0.25;
+            flake.drift += 0.014;
+            flake.x += flake.vx + Math.sin(flake.drift) * 0.35;
             flake.y += flake.vy;
-            if (flake.y > height + 8) {
-              flake.y = -8;
+            if (flake.y > height + 10) {
+              flake.y = -10;
               flake.x = Math.random() * width;
             }
-            if (flake.x > width + 8) flake.x = -8;
-            if (flake.x < -8) flake.x = width + 8;
+            if (flake.x > width + 10) flake.x = -10;
+            if (flake.x < -10) flake.x = width + 10;
 
-            ctx.fillStyle = 'rgba(240, 246, 255, ' + flake.alpha.toFixed(3) + ')';
-            ctx.beginPath();
-            ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
-            ctx.fill();
+            if (flake.star) {
+              flake.rot += flake.rotSpeed;
+              ctx.save();
+              ctx.translate(flake.x, flake.y);
+              ctx.rotate(flake.rot);
+              ctx.strokeStyle = 'rgba(235, 246, 255, ' + flake.alpha.toFixed(3) + ')';
+              ctx.lineWidth = 1.1;
+              for (var arm = 0; arm < 3; arm++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(-flake.r, 0);
+                ctx.lineTo(flake.r, 0);
+                ctx.stroke();
+              }
+              ctx.restore();
+            } else {
+              ctx.fillStyle = 'rgba(242, 248, 255, ' + flake.alpha.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
         }
 
